@@ -180,12 +180,12 @@
     "expiry_in_days": "Expiring • {days} days left"
   },
   "auth": {
-    "welcome_title": "Welcome to Tadbirrah",
+    "welcome_title": "Welcome to Tawleefa",
     "welcome_subtitle": "Your daily companion for: What's for lunch today?",
     "login_tab": "Log In",
     "register_tab": "Sign Up",
-    "signup_success": "Welcome to Tadbirrah! Family account created successfully",
-    "login_success": "Welcome back to Tadbirrah!",
+    "signup_success": "Welcome to Tawleefa! Family account created successfully",
+    "login_success": "Welcome back to Tawleefa!",
     "family_name_label": "Family or User Name",
     "family_name_hint": "Ahmed's Family",
     "enter_name_error": "Please enter a name",
@@ -224,7 +224,7 @@
     "reset_password_updated_success": "Password updated! You can now log in"
   },
   "onboarding": {
-    "brand_name": "Tadbirrah",
+    "brand_name": "Tawleefa",
     "headline_prefix": "Wondering what to cook ",
     "headline_highlight": "today?",
     "subtitle_prefix": "With ",
@@ -255,7 +255,7 @@
     "preferred_meals_title": "Family's Favorite Categories",
     "disliked_section_title": "Disliked ingredients (excluded automatically)",
     "save_and_start": "Save Profile & Start Suggestions",
-    "save_success": "Household profile saved! Welcome to Tadbirrah",
+    "save_success": "Household profile saved! Welcome to Tawleefa",
     "incomplete_error": "Please complete your home name, budget, and preferred meals first.",
     "cat_casseroles": "Oven & Casseroles",
     "cat_chicken": "Chicken & Poultry",

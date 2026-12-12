@@ -1,7 +1,7 @@
 class AppStrings {
   AppStrings._();
 
-  static const String appName = 'Tadbirrah';
+  static const String appName = 'Tawleefa';
   static const String defaultFontFamily = 'Cairo';
 
   // Storage Keys

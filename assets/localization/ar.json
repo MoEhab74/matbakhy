@@ -180,12 +180,12 @@
     "expiry_in_days": "قرب ينتهي • باقي {days} أيام"
   },
   "auth": {
-    "welcome_title": "أهلاً بيكم في تدبيرة",
+    "welcome_title": "أهلاً بيكم في توليفة",
     "welcome_subtitle": "رفيقكم اليومي للإجابة على: هناكل إيه النهارده؟",
     "login_tab": "تسجيل الدخول",
     "register_tab": "إنشاء حساب جديد",
-    "signup_success": "أهلاً بيكم في تدبيرة! تم إنشاء حساب البيت بنجاح",
-    "login_success": "أهلاً بعودتكم في تدبيرة!",
+    "signup_success": "أهلاً بيكم في توليفة! تم إنشاء حساب البيت بنجاح",
+    "login_success": "أهلاً بعودتكم في توليفة!",
     "family_name_label": "اسم الأسرة أو المستخدم",
     "family_name_hint": "العيلة الكبيرة",
     "enter_name_error": "من فضلك أدخل الاسم",
@@ -224,7 +224,7 @@
     "reset_password_updated_success": "تم تغيير كلمة المرور بنجاح! يمكنك تسجيل الدخول الآن"
   },
   "onboarding": {
-    "brand_name": "تدبيرة",
+    "brand_name": "توليفة",
     "headline_prefix": "محتارين هتطبخوا إيه ",
     "headline_highlight": "النهاردة؟",
     "subtitle_prefix": "مع ",
@@ -255,7 +255,7 @@
     "preferred_meals_title": "الأكلات المفضلة للأسرة",
     "disliked_section_title": "مكونات مش بنحبها (هنستبعدها تلقائياً)",
     "save_and_start": "حفظ ملف البيت وابدأ الاقتراحات",
-    "save_success": "تم حفظ ملف البيت بنجاح! أهلاً بيكم في تدبيرة",
+    "save_success": "تم حفظ ملف البيت بنجاح! أهلاً بيكم في توليفة",
     "incomplete_error": "يرجى إكمال بيانات البيت والميزانية والأكلات المفضلة أولاً.",
     "cat_casseroles": "طواجن وصواني فرن",
     "cat_chicken": "فراخ ودواجن",
