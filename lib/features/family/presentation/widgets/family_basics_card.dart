@@ -30,104 +30,15 @@ class FamilyBasicsCard extends StatelessWidget {
   static const List<int> _budgetPresets = [100, 150, 200, 300];
 
   Future<void> _showEditNameSheet(BuildContext context) async {
-    final formKey = GlobalKey<FormState>();
-    final controller = TextEditingController(text: householdName);
-
     final newName = await showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
+      useRootNavigator: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
-      builder: (sheetContext) {
-        final bottomInset = MediaQuery.of(sheetContext).viewInsets.bottom;
-        return Container(
-          padding: EdgeInsetsDirectional.fromSTEB(
-            20.w,
-            14.h,
-            20.w,
-            bottomInset + 24.h,
-          ),
-          decoration: BoxDecoration(
-            color: sheetContext.cardBg,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
-          ),
-          child: Form(
-            key: formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Center(
-                  child: Container(
-                    width: 40.w,
-                    height: 4.h,
-                    decoration: BoxDecoration(
-                      color: sheetContext.cardBorder,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                  ),
-                ),
-                const AppSizedBox(height: 16),
-                Text(
-                  LocaleKeys.familyEditNameTitle.tr(),
-                  style: AppTextStyles.semiBold16.copyWith(
-                    color: sheetContext.textPrimary,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const AppSizedBox(height: 14),
-                AppTextFormField(
-                  controller: controller,
-                  hintText: LocaleKeys.familyEditNameHint.tr(),
-                  prefixIcon: Icon(
-                    Icons.home_rounded,
-                    color: sheetContext.accentPrimary,
-                    size: 20.sp,
-                  ),
-                  validator: (value) {
-                    final trimmed = value?.trim() ?? '';
-                    if (trimmed.isEmpty) {
-                      return LocaleKeys.familyEditNameEmptyError.tr();
-                    }
-                    return null;
-                  },
-                ),
-                const AppSizedBox(height: 16),
-                Row(
-                  children: [
-                    Expanded(
-                      child: AppButton(
-                        text: LocaleKeys.familyCancel.tr(),
-                        height: 46.h,
-                        fontSize: 13.sp,
-                        backgroundColor: sheetContext.softSurface,
-                        textColor: sheetContext.textSecondary,
-                        borderColor: sheetContext.cardBorder,
-                        onPressed: () => Navigator.of(sheetContext).pop(),
-                      ),
-                    ),
-                    const AppSizedBox(width: 10),
-                    Expanded(
-                      flex: 2,
-                      child: AppButton(
-                        text: LocaleKeys.familySaveChanges.tr(),
-                        height: 46.h,
-                        fontSize: 13.sp,
-                        onPressed: () {
-                          if (!formKey.currentState!.validate()) return;
-                          Navigator.of(sheetContext).pop(controller.text.trim());
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+      builder: (_) => _EditHouseholdNameSheet(initialName: householdName),
     );
 
-    controller.dispose();
     if (newName != null && newName.isNotEmpty && newName != householdName) {
       onHouseholdNameChanged(newName);
     }
@@ -423,6 +334,126 @@ class _StepperButton extends StatelessWidget {
               fontWeight: FontWeight.w700,
               height: 1.0,
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _EditHouseholdNameSheet extends StatefulWidget {
+  const _EditHouseholdNameSheet({required this.initialName});
+
+  final String initialName;
+
+  @override
+  State<_EditHouseholdNameSheet> createState() =>
+      _EditHouseholdNameSheetState();
+}
+
+class _EditHouseholdNameSheetState extends State<_EditHouseholdNameSheet> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialName);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bottomInset = MediaQuery.of(context).viewInsets.bottom;
+    return Container(
+      padding: EdgeInsetsDirectional.fromSTEB(
+        20.w,
+        14.h,
+        20.w,
+        bottomInset + 24.h,
+      ),
+      decoration: BoxDecoration(
+        color: context.cardBg,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 40.w,
+                  height: 4.h,
+                  decoration: BoxDecoration(
+                    color: context.cardBorder,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                ),
+              ),
+              const AppSizedBox(height: 16),
+              Text(
+                LocaleKeys.familyEditNameTitle.tr(),
+                style: AppTextStyles.semiBold16.copyWith(
+                  color: context.textPrimary,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const AppSizedBox(height: 14),
+              AppTextFormField(
+                controller: _controller,
+                hintText: LocaleKeys.familyEditNameHint.tr(),
+                prefixIcon: Icon(
+                  Icons.home_rounded,
+                  color: context.accentPrimary,
+                  size: 20.sp,
+                ),
+                validator: (value) {
+                  final trimmed = value?.trim() ?? '';
+                  if (trimmed.isEmpty) {
+                    return LocaleKeys.familyEditNameEmptyError.tr();
+                  }
+                  return null;
+                },
+              ),
+              const AppSizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: AppButton(
+                      text: LocaleKeys.familyCancel.tr(),
+                      height: 46.h,
+                      fontSize: 13.sp,
+                      backgroundColor: context.softSurface,
+                      textColor: context.textSecondary,
+                      borderColor: context.cardBorder,
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                  ),
+                  const AppSizedBox(width: 10),
+                  Expanded(
+                    flex: 2,
+                    child: AppButton(
+                      text: LocaleKeys.familySaveChanges.tr(),
+                      height: 46.h,
+                      fontSize: 13.sp,
+                      onPressed: () {
+                        if (!_formKey.currentState!.validate()) return;
+                        Navigator.of(context).pop(_controller.text.trim());
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
       ),
