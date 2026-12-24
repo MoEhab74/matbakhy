@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
+import 'package:tadbirrah/core/utils/app_strings.dart';
 
 abstract class AppTextStyles {
   static TextStyle _base({
@@ -11,7 +11,8 @@ abstract class AppTextStyles {
     double letterSpacing = 0,
     Color? color,
   }) {
-    return GoogleFonts.cairo(
+    return TextStyle(
+      fontFamily: AppStrings.defaultFontFamily,
       fontSize: fontSize.sp,
       fontWeight: fontWeight,
       height: height,

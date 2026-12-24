@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
+import '../../utils/app_strings.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_radius.dart';
 
@@ -38,7 +38,7 @@ ThemeData get darkTheme => ThemeData(
         inversePrimary: AppColors.primary,
         surfaceTint: AppColors.surfaceTint,
       ),
-      fontFamily: GoogleFonts.cairo().fontFamily,
+      fontFamily: AppStrings.defaultFontFamily,
       appBarTheme: AppBarTheme(
         backgroundColor: AppColors.surfaceDark,
         foregroundColor: AppColors.textPrimaryDark,
@@ -46,7 +46,8 @@ ThemeData get darkTheme => ThemeData(
         scrolledUnderElevation: 0,
         centerTitle: true,
         iconTheme: const IconThemeData(color: AppColors.textPrimaryDark),
-        titleTextStyle: GoogleFonts.cairo(
+        titleTextStyle: TextStyle(
+          fontFamily: AppStrings.defaultFontFamily,
           color: AppColors.textPrimaryDark,
           fontSize: 18.sp,
           fontWeight: FontWeight.w600,
@@ -68,7 +69,8 @@ ThemeData get darkTheme => ThemeData(
           foregroundColor: Colors.white,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           elevation: 0,
-          textStyle: GoogleFonts.cairo(
+          textStyle: TextStyle(
+          fontFamily: AppStrings.defaultFontFamily,
             fontSize: 14.sp,
             fontWeight: FontWeight.w600,
           ),
@@ -85,7 +87,8 @@ ThemeData get darkTheme => ThemeData(
             width: 1.5,
           ),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          textStyle: GoogleFonts.cairo(
+          textStyle: TextStyle(
+          fontFamily: AppStrings.defaultFontFamily,
             fontSize: 14.sp,
             fontWeight: FontWeight.w600,
           ),
@@ -97,7 +100,8 @@ ThemeData get darkTheme => ThemeData(
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: AppColors.inversePrimary,
-          textStyle: GoogleFonts.cairo(
+          textStyle: TextStyle(
+          fontFamily: AppStrings.defaultFontFamily,
             fontSize: 14.sp,
             fontWeight: FontWeight.w600,
           ),
@@ -110,12 +114,14 @@ ThemeData get darkTheme => ThemeData(
         filled: true,
         fillColor: AppColors.surfaceDark,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        hintStyle: GoogleFonts.cairo(
+        hintStyle: TextStyle(
+          fontFamily: AppStrings.defaultFontFamily,
           color: AppColors.outline,
           fontSize: 14.sp,
           fontWeight: FontWeight.w400,
         ),
-        labelStyle: GoogleFonts.cairo(
+        labelStyle: TextStyle(
+          fontFamily: AppStrings.defaultFontFamily,
           color: AppColors.textSecondaryDark,
           fontSize: 14.sp,
           fontWeight: FontWeight.w500,
@@ -149,12 +155,14 @@ ThemeData get darkTheme => ThemeData(
         selectedColor: AppColors.primaryContainer,
         secondarySelectedColor: AppColors.primary,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        labelStyle: GoogleFonts.cairo(
+        labelStyle: TextStyle(
+          fontFamily: AppStrings.defaultFontFamily,
           fontSize: 12.sp,
           fontWeight: FontWeight.w500,
           color: AppColors.textPrimaryDark,
         ),
-        secondaryLabelStyle: GoogleFonts.cairo(
+        secondaryLabelStyle: TextStyle(
+          fontFamily: AppStrings.defaultFontFamily,
           fontSize: 12.sp,
           fontWeight: FontWeight.w500,
           color: Colors.white,
